@@ -1,0 +1,702 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090610">
+<title>LUZY TO URL | BY LUZYVERZ</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg: #090610;
+    --card: #15101e;
+    --purple: #a855f7;
+    --light: #c084fc;
+    --border: #342343;
+    --muted: #91859e;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background:
+        radial-gradient(ellipse at 50% -15%, #52207845, transparent 55%),
+        var(--bg);
+    color: #fff;
+    font-family: Inter, sans-serif;
+    min-height: 100vh;
+    padding: 0 16px;
+}
+
+.container {
+    width: 100%;
+    max-width: 650px;
+    margin: auto;
+}
+
+/* TOP BAR */
+
+.top-bar {
+    height: 65px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #352442;
+}
+
+.top-bar .left {
+    color: var(--light);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.top-bar .right {
+    color: #9e91ab;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+/* HERO */
+
+.hero {
+    text-align: center;
+    padding: 55px 0 35px;
+}
+
+.hero h1 {
+    font-size: clamp(27px, 6vw, 39px);
+    font-weight: 800;
+    letter-spacing: -1.8px;
+}
+
+.hero h1 span {
+    color: var(--purple);
+}
+
+.hero p {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 3px;
+    margin-top: 12px;
+}
+
+.hero .desc {
+    font-size: 12px;
+    color: #a69bad;
+    letter-spacing: 0;
+    margin-top: 17px;
+    line-height: 1.7;
+}
+
+/* WHATSAPP */
+
+.whatsapp {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 17px;
+    background: linear-gradient(110deg,#21142d,#17101e);
+    border: 1px solid #58336f;
+    border-radius: 17px;
+    text-decoration: none;
+    color: white;
+    margin-bottom: 28px;
+    transition: .25s;
+}
+
+.whatsapp:hover {
+    border-color: #a855f7;
+    transform: translateY(-2px);
+}
+
+.wa-left {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.wa-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 14px;
+    background: #25d366;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+}
+
+.wa-icon svg {
+    width: 25px;
+    height: 25px;
+    fill: white;
+}
+
+.wa-text strong {
+    font-size: 12px;
+}
+
+.wa-text p {
+    font-size: 10px;
+    color: #a89bb3;
+    margin-top: 5px;
+}
+
+.wa-arrow {
+    font-size: 22px;
+    color: #c084fc;
+}
+
+/* CARDS */
+
+.card {
+    background: linear-gradient(145deg,#191221,#110d18);
+    border: 1px solid var(--border);
+    border-radius: 21px;
+    padding: 23px;
+    margin-bottom: 19px;
+    box-shadow: 0 15px 40px #0003;
+}
+
+.card-head {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 22px;
+}
+
+.card-icon {
+    height: 44px;
+    width: 44px;
+    background: #a855f71c;
+    border: 1px solid #713a913d;
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    font-size: 21px;
+}
+
+.card-head h2 {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.card-head p {
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 5px;
+}
+
+/* UPLOAD AREA */
+
+.upload-area {
+    min-height: 180px;
+    border: 1.5px dashed #74459a;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    padding: 20px;
+    text-align: center;
+    background: #a855f708;
+    transition: .25s;
+}
+
+.upload-area:hover {
+    background: #a855f714;
+    border-color: #c084fc;
+}
+
+.upload-symbol {
+    width: 52px;
+    height: 52px;
+    border-radius: 15px;
+    background: #8b35c523;
+    display: grid;
+    place-items: center;
+    font-size: 24px;
+    margin-bottom: 14px;
+}
+
+.upload-area strong {
+    font-size: 12px;
+}
+
+.upload-area p {
+    color: #8d8198;
+    font-size: 10px;
+    margin-top: 8px;
+}
+
+.file-name {
+    font-size: 11px;
+    color: var(--light);
+    margin-top: 12px;
+    overflow-wrap: anywhere;
+}
+
+input[type=file] {
+    display: none;
+}
+
+/* PREVIEW */
+
+.preview {
+    display: none;
+    margin-top: 15px;
+    background: #090610;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    overflow: hidden;
+}
+
+.preview img,
+.preview video {
+    width: 100%;
+    max-height: 280px;
+    display: block;
+    object-fit: contain;
+}
+
+/* BUTTON */
+
+.main-button {
+    width: 100%;
+    margin-top: 18px;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(105deg,#a855f7,#7028c9);
+    color: white;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .5px;
+    cursor: pointer;
+    box-shadow: 0 5px 25px #9333ea30;
+    transition: .2s;
+}
+
+.main-button:hover {
+    filter: brightness(1.15);
+    transform: translateY(-2px);
+}
+
+.main-button:disabled {
+    opacity: .55;
+    cursor: wait;
+    transform: none;
+}
+
+/* RESULT */
+
+.result {
+    display: none;
+    margin-top: 18px;
+    background: #20152a;
+    border: 1px solid #68418a;
+    padding: 15px;
+    border-radius: 13px;
+}
+
+.result-title {
+    color: var(--light);
+    font-size: 10px;
+    font-weight: 700;
+    margin-bottom: 11px;
+}
+
+.url-box {
+    display: flex;
+    gap: 8px;
+}
+
+.url-box input {
+    width: 0;
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #453151;
+    background: #0c0811;
+    border-radius: 9px;
+    color: #d9c7eb;
+    font-size: 10px;
+}
+
+.copy-button {
+    border: 0;
+    background: #8b36d5;
+    color: white;
+    border-radius: 9px;
+    padding: 0 14px;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.status {
+    text-align: center;
+    color: #a99bb5;
+    font-size: 11px;
+    line-height: 1.7;
+    margin: 22px 0;
+}
+
+.status.error {
+    color: #fb7185;
+}
+
+.status.success {
+    color: #86efac;
+}
+
+/* FOOTER */
+
+.footer {
+    text-align: center;
+    border-top: 1px solid #30213e;
+    padding: 25px 0 30px;
+    color: #786c85;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    line-height: 2;
+}
+
+.footer strong {
+    color: var(--light);
+}
+
+@media(max-width:450px) {
+    .card {
+        padding: 18px;
+    }
+
+    .hero {
+        padding-top: 45px;
+    }
+
+    .top-bar {
+        height: 58px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- TOP BAR -->
+<div class="top-bar">
+    <div class="left">LUZY TO URL</div>
+    <div class="right">BY LUZYVERZ</div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+    <h1>LUZYVERZ <span>TO URL</span></h1>
+    <p>IMAGE & VIDEO CONVERTER</p>
+    <div class="desc">
+        Convert your images and videos into shareable links.
+        <br>Fast, simple and easy to use.
+    </div>
+</section>
+
+<!-- WHATSAPP CHANNEL -->
+<a class="whatsapp"
+   href="https://whatsapp.com/channel/0029VbDdvAe42DcmHNixRU3q"
+   target="_blank"
+   rel="noopener noreferrer">
+
+    <div class="wa-left">
+
+        <div class="wa-icon">
+            <svg viewBox="0 0 24 24">
+                <path d="M12 2a9.8 9.8 0 0 0-8.5 14.7L2 22l5.5-1.4A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3.2.8.8-3.1-.2-.4A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.5-.8-1.8-.9-.2-.1-.4-.1-.5.1l-.8 1c-.2.2-.3.2-.5.1-1.1-.5-2-1.1-2.8-2-.2-.2-.4-.5-.6-.8-.1-.2 0-.3.1-.4l.4-.5c.1-.2.2-.3.2-.5s-.1-.3-.2-.5l-.8-1.8c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.9 1-1.1 2.3-.3 3.7 1.1 2.1 2.7 3.6 4.9 4.5 1.3.6 2.5.8 3.4.5.6-.2 1.2-.8 1.3-1.4.1-.5.1-.9 0-1-.1-.1-.3-.2-.5-.3z"/>
+            </svg>
+        </div>
+
+        <div class="wa-text">
+            <strong>WhatsApp Channel</strong>
+            <p>Follow our latest updates</p>
+        </div>
+
+    </div>
+
+    <div class="wa-arrow">↗</div>
+</a>
+
+<!-- IMAGE CARD -->
+<section class="card">
+
+    <div class="card-head">
+        <div class="card-icon">🖼️</div>
+        <div>
+            <h2>Image to URL</h2>
+            <p>Convert image files into URL</p>
+        </div>
+    </div>
+
+    <label class="upload-area" for="imageFile">
+        <div class="upload-symbol">📤</div>
+        <strong>Click to select an image</strong>
+        <p>Supported: JPG, PNG, WEBP</p>
+        <div class="file-name" id="imageName"></div>
+    </label>
+
+    <input
+        type="file"
+        id="imageFile"
+        accept="image/jpeg,image/png,image/webp">
+
+    <div class="preview" id="imagePreview">
+        <img id="imageDisplay" alt="Image preview">
+    </div>
+
+    <button
+        class="main-button"
+        id="imageButton"
+        onclick="uploadFile('image')">
+        GENERATE IMAGE URL ↗
+    </button>
+
+    <div class="result" id="imageResult">
+        <div class="result-title">✓ IMAGE URL GENERATED</div>
+        <div class="url-box">
+            <input id="imageURL" readonly>
+            <button class="copy-button"
+                onclick="copyURL('imageURL',this)">COPY</button>
+        </div>
+    </div>
+
+</section>
+
+<!-- VIDEO CARD -->
+<section class="card">
+
+    <div class="card-head">
+        <div class="card-icon">🎬</div>
+        <div>
+            <h2>Video to URL</h2>
+            <p>Convert video files into URL</p>
+        </div>
+    </div>
+
+    <label class="upload-area" for="videoFile">
+        <div class="upload-symbol">🎥</div>
+        <strong>Click to select a video</strong>
+        <p>Supported: MP4, MOV, WEBM</p>
+        <div class="file-name" id="videoName"></div>
+    </label>
+
+    <input
+        type="file"
+        id="videoFile"
+        accept="video/mp4,video/quicktime,video/webm">
+
+    <div class="preview" id="videoPreview">
+        <video id="videoDisplay" controls></video>
+    </div>
+
+    <button
+        class="main-button"
+        id="videoButton"
+        onclick="uploadFile('video')">
+        GENERATE VIDEO URL ↗
+    </button>
+
+    <div class="result" id="videoResult">
+        <div class="result-title">✓ VIDEO URL GENERATED</div>
+        <div class="url-box">
+            <input id="videoURL" readonly>
+            <button class="copy-button"
+                onclick="copyURL('videoURL',this)">COPY</button>
+        </div>
+    </div>
+
+</section>
+
+<div class="status" id="status">
+    ● SYSTEM READY — SELECT YOUR FILE
+</div>
+
+<footer class="footer">
+    POWERED BY <strong>LUZYVERZ</strong>
+    <br>
+    IMAGE & VIDEO TO URL
+    <br>
+    © 2026 ALL RIGHTS RESERVED
+</footer>
+
+</div>
+
+<script>
+
+/* FILE SELECTION */
+
+const imageInput = document.getElementById("imageFile");
+const videoInput = document.getElementById("videoFile");
+
+const previewURLs = {
+    image: null,
+    video: null
+};
+
+function setupPreview(type) {
+
+    const isImage = type === "image";
+    const file = isImage
+        ? imageInput.files[0]
+        : videoInput.files[0];
+
+    if (!file) return;
+
+    const nameId = isImage ? "imageName" : "videoName";
+    const previewId = isImage ? "imagePreview" : "videoPreview";
+    const displayId = isImage ? "imageDisplay" : "videoDisplay";
+    const resultId = isImage ? "imageResult" : "videoResult";
+
+    document.getElementById(nameId).textContent =
+        file.name + " • " + (file.size / 1024 / 1024).toFixed(2) + " MB";
+
+    if (previewURLs[type]) {
+        URL.revokeObjectURL(previewURLs[type]);
+    }
+
+    previewURLs[type] = URL.createObjectURL(file);
+
+    document.getElementById(displayId).src = previewURLs[type];
+    document.getElementById(previewId).style.display = "block";
+    document.getElementById(resultId).style.display = "none";
+
+    setStatus("FILE SELECTED — READY TO UPLOAD");
+}
+
+imageInput.addEventListener("change", () => setupPreview("image"));
+videoInput.addEventListener("change", () => setupPreview("video"));
+
+/* STATUS */
+
+function setStatus(message, type = "") {
+    const status = document.getElementById("status");
+    status.textContent = "● " + message;
+    status.className = "status " + type;
+}
+
+/* UPLOAD */
+
+async function uploadFile(type) {
+
+    const isImage = type === "image";
+    const file = isImage
+        ? imageInput.files[0]
+        : videoInput.files[0];
+
+    if (!file) {
+        setStatus("PLEASE SELECT A FILE FIRST", "error");
+        return;
+    }
+
+    const button = document.getElementById(
+        isImage ? "imageButton" : "videoButton"
+    );
+
+    button.disabled = true;
+    button.textContent = "UPLOADING...";
+
+    setStatus("UPLOADING YOUR FILE — PLEASE WAIT");
+
+    try {
+
+        const formData = new FormData();
+
+        formData.append("reqtype", "fileupload");
+        formData.append("fileToUpload", file);
+
+        const response = await fetch(
+            "https://catbox.moe/user/api.php",
+            {
+                method: "POST",
+                body: formData
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error("Hosting service error");
+        }
+
+        const url = (await response.text()).trim();
+
+        if (!/^https:\/\/files\.catbox\.moe\/[a-zA-Z0-9]+\.[a-zA-Z0-9]+$/.test(url)) {
+            throw new Error("Invalid upload response: " + url);
+        }
+
+        const urlInput = document.getElementById(
+            isImage ? "imageURL" : "videoURL"
+        );
+
+        urlInput.value = url;
+
+        document.getElementById(
+            isImage ? "imageResult" : "videoResult"
+        ).style.display = "block";
+
+        setStatus("UPLOAD SUCCESSFUL — YOUR URL IS READY", "success");
+
+    } catch (error) {
+
+        console.error(error);
+
+        setStatus(
+            "UPLOAD FAILED — CHECK CONNECTION OR HOSTING SERVICE",
+            "error"
+        );
+
+    } finally {
+
+        button.disabled = false;
+
+        button.textContent = isImage
+            ? "GENERATE IMAGE URL ↗"
+            : "GENERATE VIDEO URL ↗";
+    }
+}
+
+/* COPY URL */
+
+async function copyURL(id, button) {
+
+    const input = document.getElementById(id);
+
+    try {
+
+        await navigator.clipboard.writeText(input.value);
+
+        button.textContent = "COPIED!";
+
+    } catch (error) {
+
+        input.select();
+        document.execCommand("copy");
+
+        button.textContent = "COPIED!";
+    }
+
+    setTimeout(() => {
+        button.textContent = "COPY";
+    }, 1800);
+}
+
+</script>
+
+</body>
+</html>
