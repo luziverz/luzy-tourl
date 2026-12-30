@@ -2,529 +2,792 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090610">
-<title>LUZY TO URL | BY LUZYVERZ</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090611">
+  <title>LUZY TO URL — By Luzyverz</title>
 
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-:root {
-    --bg: #090610;
-    --card: #15101e;
-    --purple: #a855f7;
-    --light: #c084fc;
-    --border: #342343;
-    --muted: #91859e;
-}
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+    :root {
+      --bg: #090611;
+      --panel: #120d1e;
+      --panel2: #191128;
+      --purple: #9b5cff;
+      --purple2: #7138d5;
+      --text: #f8f4ff;
+      --muted: #91869f;
+      --border: rgba(177, 123, 255, .16);
+    }
 
-body {
-    background:
-        radial-gradient(ellipse at 50% -15%, #52207845, transparent 55%),
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse at 50% -15%, rgba(119, 55, 210, .23), transparent 55%),
         var(--bg);
-    color: #fff;
-    font-family: Inter, sans-serif;
-    min-height: 100vh;
-    padding: 0 16px;
-}
+      color: var(--text);
+      font-family: Inter, sans-serif;
+      padding: 0 18px 50px;
+    }
 
-.container {
-    width: 100%;
-    max-width: 650px;
-    margin: auto;
-}
+    .topbar {
+      max-width: 1050px;
+      margin: auto;
+      height: 75px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1.3px;
+    }
 
-/* TOP BAR */
+    .topbar .left {
+      color: white;
+    }
 
-.top-bar {
-    height: 65px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid #352442;
-}
-
-.top-bar .left {
-    color: var(--light);
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 1px;
-}
-
-.top-bar .right {
-    color: #9e91ab;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-}
-
-/* HERO */
-
-.hero {
-    text-align: center;
-    padding: 55px 0 35px;
-}
-
-.hero h1 {
-    font-size: clamp(27px, 6vw, 39px);
-    font-weight: 800;
-    letter-spacing: -1.8px;
-}
-
-.hero h1 span {
-    color: var(--purple);
-}
-
-.hero p {
-    font-size: 11px;
-    color: var(--muted);
-    letter-spacing: 3px;
-    margin-top: 12px;
-}
-
-.hero .desc {
-    font-size: 12px;
-    color: #a69bad;
-    letter-spacing: 0;
-    margin-top: 17px;
-    line-height: 1.7;
-}
-
-/* WHATSAPP */
-
-.whatsapp {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 17px;
-    background: linear-gradient(110deg,#21142d,#17101e);
-    border: 1px solid #58336f;
-    border-radius: 17px;
-    text-decoration: none;
-    color: white;
-    margin-bottom: 28px;
-    transition: .25s;
-}
-
-.whatsapp:hover {
-    border-color: #a855f7;
-    transform: translateY(-2px);
-}
-
-.wa-left {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-}
-
-.wa-icon {
-    width: 45px;
-    height: 45px;
-    border-radius: 14px;
-    background: #25d366;
-    display: grid;
-    place-items: center;
-    flex-shrink: 0;
-}
-
-.wa-icon svg {
-    width: 25px;
-    height: 25px;
-    fill: white;
-}
-
-.wa-text strong {
-    font-size: 12px;
-}
-
-.wa-text p {
-    font-size: 10px;
-    color: #a89bb3;
-    margin-top: 5px;
-}
-
-.wa-arrow {
-    font-size: 22px;
-    color: #c084fc;
-}
-
-/* CARDS */
-
-.card {
-    background: linear-gradient(145deg,#191221,#110d18);
-    border: 1px solid var(--border);
-    border-radius: 21px;
-    padding: 23px;
-    margin-bottom: 19px;
-    box-shadow: 0 15px 40px #0003;
-}
-
-.card-head {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-    margin-bottom: 22px;
-}
-
-.card-icon {
-    height: 44px;
-    width: 44px;
-    background: #a855f71c;
-    border: 1px solid #713a913d;
-    border-radius: 13px;
-    display: grid;
-    place-items: center;
-    font-size: 21px;
-}
-
-.card-head h2 {
-    font-size: 15px;
-    font-weight: 700;
-}
-
-.card-head p {
-    color: var(--muted);
-    font-size: 10px;
-    margin-top: 5px;
-}
-
-/* UPLOAD AREA */
-
-.upload-area {
-    min-height: 180px;
-    border: 1.5px dashed #74459a;
-    border-radius: 16px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    cursor: pointer;
-    padding: 20px;
-    text-align: center;
-    background: #a855f708;
-    transition: .25s;
-}
-
-.upload-area:hover {
-    background: #a855f714;
-    border-color: #c084fc;
-}
-
-.upload-symbol {
-    width: 52px;
-    height: 52px;
-    border-radius: 15px;
-    background: #8b35c523;
-    display: grid;
-    place-items: center;
-    font-size: 24px;
-    margin-bottom: 14px;
-}
-
-.upload-area strong {
-    font-size: 12px;
-}
-
-.upload-area p {
-    color: #8d8198;
-    font-size: 10px;
-    margin-top: 8px;
-}
-
-.file-name {
-    font-size: 11px;
-    color: var(--light);
-    margin-top: 12px;
-    overflow-wrap: anywhere;
-}
-
-input[type=file] {
-    display: none;
-}
-
-/* PREVIEW */
-
-.preview {
-    display: none;
-    margin-top: 15px;
-    background: #090610;
-    border: 1px solid var(--border);
-    border-radius: 13px;
-    overflow: hidden;
-}
-
-.preview img,
-.preview video {
-    width: 100%;
-    max-height: 280px;
-    display: block;
-    object-fit: contain;
-}
-
-/* BUTTON */
-
-.main-button {
-    width: 100%;
-    margin-top: 18px;
-    padding: 15px;
-    border: none;
-    border-radius: 12px;
-    background: linear-gradient(105deg,#a855f7,#7028c9);
-    color: white;
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: .5px;
-    cursor: pointer;
-    box-shadow: 0 5px 25px #9333ea30;
-    transition: .2s;
-}
-
-.main-button:hover {
-    filter: brightness(1.15);
-    transform: translateY(-2px);
-}
-
-.main-button:disabled {
-    opacity: .55;
-    cursor: wait;
-    transform: none;
-}
-
-/* RESULT */
-
-.result {
-    display: none;
-    margin-top: 18px;
-    background: #20152a;
-    border: 1px solid #68418a;
-    padding: 15px;
-    border-radius: 13px;
-}
-
-.result-title {
-    color: var(--light);
-    font-size: 10px;
-    font-weight: 700;
-    margin-bottom: 11px;
-}
-
-.url-box {
-    display: flex;
-    gap: 8px;
-}
-
-.url-box input {
-    width: 0;
-    flex: 1;
-    min-width: 0;
-    padding: 12px;
-    border: 1px solid #453151;
-    background: #0c0811;
-    border-radius: 9px;
-    color: #d9c7eb;
-    font-size: 10px;
-}
-
-.copy-button {
-    border: 0;
-    background: #8b36d5;
-    color: white;
-    border-radius: 9px;
-    padding: 0 14px;
-    font-size: 10px;
-    font-weight: 700;
-    cursor: pointer;
-}
-
-.status {
-    text-align: center;
-    color: #a99bb5;
-    font-size: 11px;
-    line-height: 1.7;
-    margin: 22px 0;
-}
-
-.status.error {
-    color: #fb7185;
-}
-
-.status.success {
-    color: #86efac;
-}
-
-/* FOOTER */
-
-.footer {
-    text-align: center;
-    border-top: 1px solid #30213e;
-    padding: 25px 0 30px;
-    color: #786c85;
-    font-size: 10px;
-    letter-spacing: 1.5px;
-    line-height: 2;
-}
-
-.footer strong {
-    color: var(--light);
-}
-
-@media(max-width:450px) {
-    .card {
-        padding: 18px;
+    .topbar .right {
+      color: var(--purple);
     }
 
     .hero {
-        padding-top: 45px;
+      text-align: center;
+      padding: 65px 0 35px;
     }
 
-    .top-bar {
-        height: 58px;
+    .tag {
+      display: inline-block;
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      color: #c7a6ff;
+      background: rgba(126, 68, 205, .09);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      margin-bottom: 22px;
     }
-}
-</style>
+
+    h1 {
+      font-size: clamp(35px, 8vw, 65px);
+      font-weight: 900;
+      letter-spacing: -3px;
+      line-height: 1.1;
+    }
+
+    h1 span {
+      color: var(--purple);
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 15px;
+      letter-spacing: 2px;
+    }
+
+    .wa-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-top: 25px;
+      padding: 12px 18px;
+      color: white;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid rgba(158, 95, 255, .35);
+      border-radius: 12px;
+      background: rgba(133, 75, 222, .12);
+      transition: .2s;
+    }
+
+    .wa-link:hover {
+      background: rgba(133, 75, 222, .25);
+      transform: translateY(-2px);
+    }
+
+    .wa-icon {
+      width: 19px;
+      height: 19px;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 20px auto 0;
+    }
+
+    .upload-card {
+      background: linear-gradient(145deg, #171023, #100b19);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 25px;
+      box-shadow: 0 20px 70px rgba(0, 0, 0, .25);
+    }
+
+    .card-heading {
+      margin-bottom: 23px;
+    }
+
+    .card-heading h2 {
+      font-size: 19px;
+      font-weight: 800;
+    }
+
+    .card-heading p {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 8px;
+      line-height: 1.6;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 17px;
+    }
+
+    .tab {
+      border: 1px solid var(--border);
+      background: #100b18;
+      color: #9b8da9;
+      padding: 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+      transition: .2s;
+    }
+
+    .tab.active {
+      color: white;
+      border-color: var(--purple);
+      background: rgba(132, 75, 220, .18);
+    }
+
+    .dropzone {
+      border: 1.5px dashed rgba(170, 115, 255, .4);
+      background: rgba(126, 68, 205, .055);
+      border-radius: 17px;
+      min-height: 190px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 25px 15px;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .dropzone:hover,
+    .dropzone.dragover {
+      border-color: #bd91ff;
+      background: rgba(126, 68, 205, .13);
+    }
+
+    .upload-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 15px;
+      display: grid;
+      place-items: center;
+      background: rgba(149, 88, 255, .16);
+      color: #c49cff;
+      font-size: 25px;
+      margin-bottom: 15px;
+    }
+
+    .dropzone strong {
+      font-size: 14px;
+    }
+
+    .dropzone small {
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 9px;
+    }
+
+    input[type="file"] {
+      display: none;
+    }
+
+    .preview-box {
+      display: none;
+      margin-top: 18px;
+      padding: 14px;
+      border-radius: 15px;
+      background: #0b0812;
+      border: 1px solid var(--border);
+    }
+
+    .preview-box.show {
+      display: block;
+    }
+
+    .preview-box img,
+    .preview-box video {
+      width: 100%;
+      max-height: 280px;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #050408;
+    }
+
+    .file-info {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+      margin-top: 12px;
+      font-size: 11px;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+
+    .remove-btn {
+      border: 0;
+      color: #ff7777;
+      background: transparent;
+      cursor: pointer;
+      font-weight: 700;
+      padding: 5px;
+    }
+
+    .upload-btn {
+      width: 100%;
+      margin-top: 19px;
+      padding: 16px;
+      border: 0;
+      border-radius: 13px;
+      background: linear-gradient(100deg, #7138d5, #a45cff);
+      color: white;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: .2s;
+      box-shadow: 0 8px 25px rgba(130, 69, 220, .2);
+    }
+
+    .upload-btn:hover {
+      filter: brightness(1.12);
+      transform: translateY(-1px);
+    }
+
+    .upload-btn:disabled {
+      opacity: .55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .progress-wrap {
+      display: none;
+      margin-top: 20px;
+    }
+
+    .progress-wrap.show {
+      display: block;
+    }
+
+    .progress-info {
+      display: flex;
+      justify-content: space-between;
+      color: #bca9d3;
+      font-size: 11px;
+      margin-bottom: 9px;
+    }
+
+    .progress-track {
+      height: 7px;
+      background: #292033;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #7437d6, #c18aff);
+      border-radius: 20px;
+      transition: width .15s;
+    }
+
+    .status {
+      display: none;
+      padding: 13px;
+      margin-top: 17px;
+      border-radius: 11px;
+      font-size: 12px;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+    }
+
+    .status.show {
+      display: block;
+    }
+
+    .status.error {
+      color: #ffaaaa;
+      background: rgba(255, 75, 75, .09);
+      border: 1px solid rgba(255, 75, 75, .2);
+    }
+
+    .status.success {
+      color: #a8f5c4;
+      background: rgba(50, 210, 120, .08);
+      border: 1px solid rgba(50, 210, 120, .2);
+    }
+
+    .result {
+      display: none;
+      margin-top: 18px;
+      padding: 17px;
+      border: 1px solid rgba(102, 224, 155, .2);
+      background: rgba(35, 150, 90, .06);
+      border-radius: 14px;
+    }
+
+    .result.show {
+      display: block;
+    }
+
+    .result-title {
+      color: #a8f5c4;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .url-field {
+      width: 100%;
+      background: #090711;
+      color: #c8b6e0;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 12px;
+      font-size: 11px;
+      outline: none;
+    }
+
+    .copy-btn {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      border: 0;
+      border-radius: 9px;
+      color: white;
+      background: #6936b8;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .note {
+      color: #766b82;
+      text-align: center;
+      font-size: 10px;
+      line-height: 1.7;
+      margin-top: 19px;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 35px;
+      color: #665a74;
+      font-size: 10px;
+      letter-spacing: 1.5px;
+    }
+
+    @media(max-width: 520px) {
+      body {
+        padding-left: 13px;
+        padding-right: 13px;
+      }
+
+      .hero {
+        padding-top: 50px;
+      }
+
+      .upload-card {
+        padding: 17px;
+      }
+
+      .topbar {
+        font-size: 10px;
+      }
+
+      h1 {
+        letter-spacing: -2px;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<div class="container">
-
-<!-- TOP BAR -->
-<div class="top-bar">
+  <nav class="topbar">
     <div class="left">LUZY TO URL</div>
     <div class="right">BY LUZYVERZ</div>
-</div>
+  </nav>
 
-<!-- HERO -->
-<section class="hero">
+  <section class="hero">
+    <div class="tag">FREE FILE UPLOADER</div>
     <h1>LUZYVERZ <span>TO URL</span></h1>
-    <p>IMAGE & VIDEO CONVERTER</p>
-    <div class="desc">
-        Convert your images and videos into shareable links.
-        <br>Fast, simple and easy to use.
-    </div>
-</section>
+    <p>IMAGE & VIDEO UPLOADER</p>
 
-<!-- WHATSAPP CHANNEL -->
-<a class="whatsapp"
-   href="https://whatsapp.com/channel/0029VbDdvAe42DcmHNixRU3q"
-   target="_blank"
-   rel="noopener noreferrer">
+    <!-- GANTI LINK CHANNEL WHATSAPP DI SINI -->
+    <a class="wa-link"
+       href="https://whatsapp.com/channel/GANTI_LINK_CHANNEL"
+       target="_blank"
+       rel="noopener noreferrer">
 
-    <div class="wa-left">
+      <svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.6 0 .3 5.3.3 11.8c0 2.1.5 4.1 1.6 5.9L.2 24l6.5-1.7a11.8 11.8 0 0 0 5.4 1.3h.1c6.5 0 11.8-5.3 11.8-11.8 0-3.1-1.2-6-3.5-8.3ZM12.1 21.6c-1.7 0-3.4-.5-4.8-1.3l-.4-.2-3.9 1 1-3.8-.3-.4a9.7 9.7 0 0 1-1.5-5.1c0-5.4 4.4-9.8 9.8-9.8 2.6 0 5.1 1 6.9 2.9a9.7 9.7 0 0 1 2.9 6.9c0 5.4-4.4 9.8-9.8 9.8Zm5.4-7.3c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.2-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.8-.7-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.6-1-2.1-.2-.5-.5-.4-.7-.4h-.6c-.2 0-.5.1-.8.4-.3.3-1.1 1.1-1.1 2.6s1.1 3 1.2 3.2c.2.2 2.2 3.4 5.3 4.7.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3Z"/>
+      </svg>
 
-        <div class="wa-icon">
-            <svg viewBox="0 0 24 24">
-                <path d="M12 2a9.8 9.8 0 0 0-8.5 14.7L2 22l5.5-1.4A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3.2.8.8-3.1-.2-.4A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.5-.8-1.8-.9-.2-.1-.4-.1-.5.1l-.8 1c-.2.2-.3.2-.5.1-1.1-.5-2-1.1-2.8-2-.2-.2-.4-.5-.6-.8-.1-.2 0-.3.1-.4l.4-.5c.1-.2.2-.3.2-.5s-.1-.3-.2-.5l-.8-1.8c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.9 1-1.1 2.3-.3 3.7 1.1 2.1 2.7 3.6 4.9 4.5 1.3.6 2.5.8 3.4.5.6-.2 1.2-.8 1.3-1.4.1-.5.1-.9 0-1-.1-.1-.3-.2-.5-.3z"/>
-            </svg>
+      JOIN WHATSAPP CHANNEL
+    </a>
+  </section>
+
+  <main class="container">
+    <section class="upload-card">
+
+      <div class="card-heading">
+        <h2>Upload Your File</h2>
+        <p>Upload gambar atau video dan dapatkan link URL yang bisa dibagikan.</p>
+      </div>
+
+      <div class="tabs">
+        <button class="tab active" id="imageTab" type="button">▧ IMAGE TO URL</button>
+        <button class="tab" id="videoTab" type="button">▷ VIDEO TO URL</button>
+      </div>
+
+      <label class="dropzone" id="dropzone" for="fileInput">
+        <div class="upload-icon">↑</div>
+        <strong id="dropTitle">Pilih gambar untuk di-upload</strong>
+        <small id="dropSubtitle">JPG, PNG, WEBP, GIF</small>
+        <small>Tekan untuk memilih file dari perangkat</small>
+      </label>
+
+      <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp,image/gif">
+
+      <div class="preview-box" id="previewBox">
+        <div id="previewContent"></div>
+        <div class="file-info">
+          <span id="fileInfo"></span>
+          <button class="remove-btn" id="removeBtn" type="button">HAPUS ✕</button>
         </div>
+      </div>
 
-        <div class="wa-text">
-            <strong>WhatsApp Channel</strong>
-            <p>Follow our latest updates</p>
+      <button class="upload-btn" id="uploadBtn" type="button">
+        UPLOAD & GENERATE URL
+      </button>
+
+      <div class="progress-wrap" id="progressWrap">
+        <div class="progress-info">
+          <span id="progressText">Mengupload file...</span>
+          <span id="progressPercent">0%</span>
         </div>
-
-    </div>
-
-    <div class="wa-arrow">↗</div>
-</a>
-
-<!-- IMAGE CARD -->
-<section class="card">
-
-    <div class="card-head">
-        <div class="card-icon">🖼️</div>
-        <div>
-            <h2>Image to URL</h2>
-            <p>Convert image files into URL</p>
+        <div class="progress-track">
+          <div class="progress-bar" id="progressBar"></div>
         </div>
-    </div>
+      </div>
 
-    <label class="upload-area" for="imageFile">
-        <div class="upload-symbol">📤</div>
-        <strong>Click to select an image</strong>
-        <p>Supported: JPG, PNG, WEBP</p>
-        <div class="file-name" id="imageName"></div>
-    </label>
+      <div class="status" id="status"></div>
 
-    <input
-        type="file"
-        id="imageFile"
-        accept="image/jpeg,image/png,image/webp">
+      <div class="result" id="result">
+        <div class="result-title">✓ FILE BERHASIL DIUPLOAD</div>
+        <input class="url-field" id="urlOutput" readonly>
+        <button class="copy-btn" id="copyBtn" type="button">COPY URL</button>
+      </div>
 
-    <div class="preview" id="imagePreview">
-        <img id="imageDisplay" alt="Image preview">
-    </div>
+      <p class="note">
+        File disimpan melalui Cloudinary. Link yang dihasilkan dapat dibagikan
+        selama file dan akun penyimpanan tetap tersedia.
+      </p>
 
-    <button
-        class="main-button"
-        id="imageButton"
-        onclick="uploadFile('image')">
-        GENERATE IMAGE URL ↗
-    </button>
+    </section>
+  </main>
 
-    <div class="result" id="imageResult">
-        <div class="result-title">✓ IMAGE URL GENERATED</div>
-        <div class="url-box">
-            <input id="imageURL" readonly>
-            <button class="copy-button"
-                onclick="copyURL('imageURL',this)">COPY</button>
-        </div>
-    </div>
+  <footer>
+    © 2026 LUZYVERZ — ALL RIGHTS RESERVED
+  </footer>
 
-</section>
+<script>
+  // ==========================================
+  // PENGATURAN CLOUDINARY
+  // GANTI DENGAN DATA DARI DASHBOARD LO
+  // ==========================================
 
-<!-- VIDEO CARD -->
-<section class="card">
+  const CLOUD_NAME = "et42aruf";
+  const UPLOAD_PRESET = "luzyverz_upload";
 
-    <div class="card-head">
-        <div class="card-icon">🎬</div>
-        <div>
-            <h2>Video to URL</h2>
-            <p>Convert video files into URL</p>
-        </div>
-    </div>
+  // ==========================================
 
-    <label class="upload-area" for="videoFile">
-        <div class="upload-symbol">🎥</div>
-        <strong>Click to select a video</strong>
-        <p>Supported: MP4, MOV, WEBM</p>
-        <div class="file-name" id="videoName"></div>
-    </label>
+  const fileInput = document.getElementById("fileInput");
+  const imageTab = document.getElementById("imageTab");
+  const videoTab = document.getElementById("videoTab");
+  const dropzone = document.getElementById("dropzone");
+  const dropTitle = document.getElementById("dropTitle");
+  const dropSubtitle = document.getElementById("dropSubtitle");
+  const previewBox = document.getElementById("previewBox");
+  const previewContent = document.getElementById("previewContent");
+  const fileInfo = document.getElementById("fileInfo");
+  const uploadBtn = document.getElementById("uploadBtn");
+  const removeBtn = document.getElementById("removeBtn");
+  const statusBox = document.getElementById("status");
+  const resultBox = document.getElementById("result");
+  const urlOutput = document.getElementById("urlOutput");
+  const copyBtn = document.getElementById("copyBtn");
+  const progressWrap = document.getElementById("progressWrap");
+  const progressBar = document.getElementById("progressBar");
+  const progressText = document.getElementById("progressText");
+  const progressPercent = document.getElementById("progressPercent");
 
-    <input
-        type="file"
-        id="videoFile"
-        accept="video/mp4,video/quicktime,video/webm">
+  let currentType = "image";
+  let selectedFile = null;
+  let previewUrl = null;
+  let uploading = false;
 
-    <div class="preview" id="videoPreview">
-        <video id="videoDisplay" controls></video>
-    </div>
+  function setType(type) {
+    if (uploading) return;
 
-    <button
-        class="main-button"
-        id="videoButton"
-        onclick="uploadFile('video')">
-        GENERATE VIDEO URL ↗
-    </button>
+    currentType = type;
+    clearFile();
 
-    <div class="result" id="videoResult">
-        <div class="result-title">✓ VIDEO URL GENERATED</div>
-        <div class="url-box">
-            <input id="videoURL" readonly>
-            <button class="copy-button"
-                onclick="copyURL('videoURL',this)">COPY</button>
-        </div>
-    </div>
+    imageTab.classList.toggle("active", type === "image");
+    videoTab.classList.toggle("active", type === "video");
 
-</section>
+    if (type === "image") {
+      fileInput.accept = "image/jpeg,image/png,image/webp,image/gif";
+      dropTitle.textContent = "Pilih gambar untuk di-upload";
+      dropSubtitle.textContent = "JPG, PNG, WEBP, GIF";
+    } else {
+      fileInput.accept = "video/mp4,video/quicktime,video/webm";
+      dropTitle.textContent = "Pilih video untuk di-upload";
+      dropSubtitle.textContent = "MP4, MOV, WEBM";
+    }
+  }
 
+  imageTab.addEventListener("click", () => setType("image"));
+  videoTab.addEventListener("click", () => setType("video"));
+
+  function formatSize(bytes) {
+    if (bytes < 1024 * 1024) {
+      return (bytes / 1024).toFixed(1) + " KB";
+    }
+    return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+  }
+
+  function showStatus(message, type) {
+    statusBox.textContent = message;
+    statusBox.className = "status show " + type;
+  }
+
+  function hideStatus() {
+    statusBox.className = "status";
+    statusBox.textContent = "";
+  }
+
+  function clearFile() {
+    selectedFile = null;
+    fileInput.value = "";
+
+    if (previewUrl) {
+      URL.revokeObjectURL(previewUrl);
+      previewUrl = null;
+    }
+
+    previewBox.classList.remove("show");
+    previewContent.innerHTML = "";
+    fileInfo.textContent = "";
+    resultBox.classList.remove("show");
+    hideStatus();
+  }
+
+  function selectFile(file) {
+    if (!file || uploading) return;
+
+    const validImage = ["image/jpeg", "image/png", "image/webp", "image/gif"];
+    const validVideo = ["video/mp4", "video/quicktime", "video/webm"];
+
+    const allowed = currentType === "image" ? validImage : validVideo;
+
+    if (!allowed.includes(file.type)) {
+      showStatus(
+        currentType === "image"
+          ? "Format gambar tidak didukung. Gunakan JPG, PNG, WEBP, atau GIF."
+          : "Format video tidak didukung. Gunakan MP4, MOV, atau WEBM.",
+        "error"
+      );
+      return;
+    }
+
+    selectedFile = file;
+    hideStatus();
+    resultBox.classList.remove("show");
+
+    if (previewUrl) URL.revokeObjectURL(previewUrl);
+    previewUrl = URL.createObjectURL(file);
+
+    if (currentType === "image") {
+      previewContent.innerHTML = "";
+      const img = document.createElement("img");
+      img.src = previewUrl;
+      img.alt = "Preview gambar";
+      previewContent.appendChild(img);
+    } else {
+      previewContent.innerHTML = "";
+      const video = document.createElement("video");
+      video.src = previewUrl;
+      video.controls = true;
+      video.preload = "metadata";
+      previewContent.appendChild(video);
+    }
+
+    fileInfo.textContent = file.name + " • " + formatSize(file.size);
+    previewBox.classList.add("show");
+  }
+
+  fileInput.addEventListener("change", function() {
+    selectFile(this.files[0]);
+  });
+
+  removeBtn.addEventListener("click", clearFile);
+
+  dropzone.addEventListener("dragover", function(e) {
+    e.preventDefault();
+    dropzone.classList.add("dragover");
+  });
+
+  dropzone.addEventListener("dragleave", function() {
+    dropzone.classList.remove("dragover");
+  });
+
+  dropzone.addEventListener("drop", function(e) {
+    e.preventDefault();
+    dropzone.classList.remove("dragover");
+
+    const file = e.dataTransfer.files[0];
+    selectFile(file);
+  });
+
+  function setProgress(percent) {
+    const value = Math.max(0, Math.min(100, Math.round(percent)));
+    progressBar.style.width = value + "%";
+    progressPercent.textContent = value + "%";
+  }
+
+  function uploadFile(file) {
+    return new Promise((resolve, reject) => {
+      const resourceType = currentType;
+      const endpoint =
+        `https://api.cloudinary.com/v1_1/${encodeURIComponent(CLOUD_NAME)}/${resourceType}/upload`;
+
+      const formData = new FormData();
+      formData.append("file", file);
+      formData.append("upload_preset", UPLOAD_PRESET);
+
+      const xhr = new XMLHttpRequest();
+
+      xhr.open("POST", endpoint);
+      xhr.timeout = 0;
+
+      xhr.upload.addEventListener("progress", function(e) {
+        if (e.lengthComputable) {
+          const percent = (e.loaded / e.total) * 100;
+          setProgress(percent);
+          progressText.textContent = "Mengupload file...";
+        }
+      });
+
+      xhr.onload = function() {
+        let data;
+
+        try {
+          data = JSON.parse(xhr.responseText);
+        } catch {
+          reject(new Error("Respons server tidak bisa dibaca."));
+          return;
+        }
+
+        if (xhr.status >= 200 && xhr.status < 300 && data.secure_url) {
+          resolve(data);
+        } else {
+          reject(new Error(
+            data.error?.message || "Upload gagal. Periksa pengaturan Cloudinary."
+          ));
+        }
+      };
+
+      xhr.onerror = function() {
+        reject(new Error("Koneksi upload terputus. Coba lagi."));
+      };
+
+      xhr.ontimeout = function() {
+        reject(new Error("Upload terlalu lama. Coba file yang lebih kecil atau jaringan lain."));
+      };
+
+      xhr.send(formData);
+    });
+  }
+
+  uploadBtn.addEventListener("click", async function() {
+    if (uploading) return;
+
+    if (!selectedFile) {
+      showStatus("Pilih file terlebih dahulu sebelum upload.", "error");
+      return;
+    }
+
+    if (CLOUD_NAME === "GANTI_CLOUD_NAME" || !CLOUD_NAME.trim()) {
+      showStatus("Cloud name belum diisi. Edit bagian CLOUD_NAME di kode.", "error");
+      return;
+    }
+
+    if (!UPLOAD_PRESET.trim()) {
+      showStatus("Upload preset belum diisi.", "error");
+      return;
+    }
+
+    uploading = true;
+    uploadBtn.disabled = true;
+    uploadBtn.textContent = "SEDANG MENGUPLOAD...";
+    resultBox.classList.remove("show");
+    hideStatus();
+
+    progressWrap.classList.add("show");
+    progressText.textContent = "Menghubungkan ke penyimpanan...";
+    setProgress(0);
+
+    try {
+      const data = await uploadFile(selectedFile);
+
+      setProgress(100);
+      progressText.textContent = "Upload selesai!";
+
+      urlOutput.value = data.secure_url;
+      resultBox.classList.add("show");
+
+      showStatus("File berhasil diupload dan URL sudah dibuat.", "success");
+
+    } catch (error) {
+      showStatus("Gagal upload: " + error.message, "error");
+      progressText.textContent = "Upload gagal";
+    } finally {
+      uploading = false;
+      uploadBtn.disabled = false;
+      uploa
 <div class="status" id="status">
     ● SYSTEM READY — SELECT YOUR FILE
 </div>
